@@ -4,6 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     tools:context=".MainActivity">
 
     <soup.neumorphism.NeumorphCardView
@@ -49,6 +51,7 @@
         android:layout_width="150dp"
         android:layout_height="150dp"
         android:layout_marginTop="48dp"
+        app:neumorph_inset="0dp"
         app:layout_constraintEnd_toStartOf="@id/pressed_card"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textview" />
@@ -56,13 +59,14 @@
     <soup.neumorphism.NeumorphCardView
         android:id="@+id/pressed_card"
         style="@style/Widget.Neumorph.CardView"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
+        android:layout_width="100dp"
+        android:layout_height="68dp"
         android:layout_marginTop="48dp"
+        app:neumorph_shapeAppearance="@style/CustomShapeAppearance1"
+        app:neumorph_shadowElevation="3dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/flat_card"
-        app:layout_constraintTop_toBottomOf="@id/textview"
-        app:neumorph_shapeType="pressed" />
+        app:layout_constraintTop_toBottomOf="@id/textview" />
 
     <androidx.constraintlayout.widget.Barrier
         android:id="@+id/card_barrier"
@@ -90,6 +94,9 @@
         android:layout_height="88dp"
         android:layout_marginTop="48dp"
         android:scaleType="centerInside"
+        app:neumorph_shadowElevation="4dp"
+        app:neumorph_shadowColorLight="?colorShadowDark"
+        app:neumorph_shadowColorDark="?colorShadowLight"
         android:src="@drawable/ic_daynight_activity"
         app:layout_constraintEnd_toStartOf="@id/basin_image_view"
         app:layout_constraintStart_toEndOf="@id/flat_image_view"
@@ -99,17 +106,41 @@
     <soup.neumorphism.NeumorphImageButton
         android:id="@+id/basin_image_view"
         style="@style/Widget.Neumorph.ImageButton"
-        android:layout_width="88dp"
-        android:layout_height="88dp"
+        android:layout_width="100dp"
+        android:layout_height="68dp"
         android:layout_marginTop="48dp"
+        app:neumorph_shapeAppearance="@style/CustomShapeAppearance1"
         android:scaleType="centerInside"
         android:src="@drawable/ic_daynight_food"
         app:layout_constraintEnd_toEndOf="parent"
+        app:neumorph_shadowElevation="8dp"
+        app:neumorph_inset="0dp"
+        app:neumorph_shadowColorLight="?colorShadowDark"
+        app:neumorph_shadowColorDark="?colorShadowLight"
         app:layout_constraintStart_toEndOf="@id/pressed_image_view"
         app:layout_constraintTop_toBottomOf="@id/card_barrier"
         app:neumorph_shapeType="basin" />
 
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardview"
+        android:elevation="12dp"
+        app:cardMaxElevation="20dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/nfab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:padding="20dp"
+            android:src="@drawable/ic_daynight_sky"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </androidx.cardview.widget.CardView>
+
     <soup.neumorphism.NeumorphFloatingActionButton
+        android:id="@+id/nfab"
         style="@style/Widget.Neumorph.FloatingActionButton"
         android:layout_width="88dp"
         android:layout_height="88dp"

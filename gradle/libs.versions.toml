@@ -1,5 +1,6 @@
 [versions]
 
+cardview = "1.0.0"
 kotlin = "1.5.32"
 benchmark = "1.0.0"
 
@@ -7,6 +8,7 @@ benchmark = "1.0.0"
 
 android-pluginGradle = "com.android.tools.build:gradle:7.1.0"
 
+androidx-cardview = { module = "androidx.cardview:cardview", version.ref = "cardview" }
 kotlin-pluginGradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk7", version.ref = "kotlin" }
 

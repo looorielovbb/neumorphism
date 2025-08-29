@@ -1,12 +1,8 @@
 package soup.neumorphism.sample
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import soup.neumorphism.sample.databinding.ActivityMainBinding
-import soup.neumorphism.sample.ui.CardSampleActivity
-import soup.neumorphism.sample.ui.ColorSampleActivity
-import soup.neumorphism.sample.ui.ListSampleActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -20,15 +16,26 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.button.setOnClickListener {
-            startActivity(Intent(this, ColorSampleActivity::class.java))
+//            startActivity(Intent(this, ColorSampleActivity::class.java))
+        }
+        binding.cardview.setOnClickListener {
+
+        }
+
+        binding.pressedCard.setOnClickListener {
+
         }
 
         binding.flatCard.setOnClickListener {
-            startActivity(Intent(this, CardSampleActivity::class.java))
+//            startActivity(Intent(this, CardSampleActivity::class.java))
+        }
+
+        binding.pressedImageView.setOnClickListener {
+
         }
 
         binding.fab.setOnClickListener {
-            startActivity(Intent(this, ListSampleActivity::class.java))
+//            startActivity(Intent(this, ListSampleActivity::class.java))
         }
     }
 }

@@ -6,4 +6,9 @@
         <item name="neumorph_cornerSizeTopLeft">64dp</item>
         <item name="neumorph_cornerSizeTopRight">64dp</item>
     </style>
+
+    <style name="CustomShapeAppearance1">
+        <item name="neumorph_cornerFamily">rounded</item>
+        <item name="neumorph_cornerSize">50dp</item>
+    </style>
 </resources>

@@ -3,8 +3,8 @@
     package="soup.neumorphism.sample.ui">
 
     <application android:theme="@style/AppTheme">
-        <activity android:name=".ColorSampleActivity" />
-        <activity android:name=".CardSampleActivity" />
-        <activity android:name=".ListSampleActivity" />
+        <activity android:name=".ColorSampleActivity" android:exported="false" />
+        <activity android:name=".CardSampleActivity" android:exported="false" />
+        <activity android:name=".ListSampleActivity" android:exported="false"/>
     </application>
 </manifest>

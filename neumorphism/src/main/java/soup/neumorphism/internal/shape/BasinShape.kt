@@ -8,7 +8,7 @@ import soup.neumorphism.NeumorphShapeDrawable.NeumorphShapeDrawableState
 internal class BasinShape(drawableState: NeumorphShapeDrawableState) : Shape {
 
     private val shadows = listOf(
-        FlatShape(drawableState),
+        TopLightShape(drawableState),
         PressedShape(drawableState)
     )
 

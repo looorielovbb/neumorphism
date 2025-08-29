@@ -1,13 +1,22 @@
 package soup.neumorphism.internal.blur
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.HardwareRenderer
 import android.graphics.Paint
+import android.graphics.PixelFormat
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
+import android.graphics.RenderEffect
+import android.graphics.RenderNode
+import android.graphics.Shader
+import android.hardware.HardwareBuffer
+import android.media.ImageReader
 import android.os.Build
 import android.renderscript.*
 import android.util.DisplayMetrics
+import androidx.annotation.RequiresApi
 import soup.neumorphism.internal.util.onCanvas
 import java.lang.ref.WeakReference
 import kotlin.math.max
@@ -53,12 +62,16 @@ internal class BlurProvider(context: Context) {
                 scale(1 / factor.sampling.toFloat(), 1 / factor.sampling.toFloat())
                 val paint = Paint().apply {
                     flags = Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG
-                    colorFilter = PorterDuffColorFilter(factor.color, PorterDuff.Mode.SRC_ATOP)
+                    colorFilter = PorterDuffColorFilter(factor.color, PorterDuff.Mode.DST_OUT )
                 }
                 drawBitmap(source, 0f, 0f, paint)
             }
         val blurBitmap: Bitmap? = try {
-            rs(bitmap, factor.radius)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                re(bitmap, 5)
+            } else{
+                rs(bitmap, factor.radius)
+            }
         } catch (e: RSRuntimeException) {
             stack(bitmap, factor.radius, true)
         }
@@ -102,6 +115,42 @@ internal class BlurProvider(context: Context) {
         return bitmap
     }
 
+    @SuppressLint("WrongConstant")
+    @Throws(RuntimeException::class)
+    @RequiresApi(Build.VERSION_CODES.S)
+    private fun re(bitmap: Bitmap, radius: Int):Bitmap?{
+        var finalBitmap: Bitmap?
+        val imageReader = ImageReader.newInstance(
+            bitmap.width, bitmap.height,
+            PixelFormat.RGBA_8888,
+            1,
+            HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE or HardwareBuffer.USAGE_GPU_COLOR_OUTPUT
+        )
+        val renderNode = RenderNode("BlurEffect")
+        val hardwareRenderer = HardwareRenderer()
+
+        hardwareRenderer.setSurface(imageReader.surface)
+        hardwareRenderer.setContentRoot(renderNode)
+        renderNode.setPosition(0, 0, imageReader.width, imageReader.height)
+        val blurRenderEffect = RenderEffect.createBlurEffect(
+            radius.toFloat(), radius.toFloat(),
+            Shader.TileMode.MIRROR
+        )
+        renderNode.setRenderEffect(blurRenderEffect)
+        val renderCanvas = renderNode.beginRecording()
+        renderCanvas.drawBitmap(bitmap, 0f, 0f, null)
+        renderNode.endRecording()
+        hardwareRenderer.createRenderRequest()
+            .setWaitForPresent(true)
+            .syncAndDraw()
+        val image = imageReader.acquireNextImage() ?: throw RuntimeException("No Image")
+        val hardwareBuffer = image.hardwareBuffer ?: throw RuntimeException("No HardwareBuffer")
+        finalBitmap = Bitmap.wrapHardwareBuffer(hardwareBuffer, null)
+            ?: throw RuntimeException("Create Bitmap Failed")
+        return finalBitmap
+    }
+
+    @Suppress("SameParameterValue")
     private fun stack(sentBitmap: Bitmap, radius: Int, canReuseInBitmap: Boolean): Bitmap? {
         // Stack Blur v1.0 from
         // http://www.quasimondo.com/StackBlurForCanvas/StackBlurDemo.html
